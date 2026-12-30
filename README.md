@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/icon.ico" width="104" alt="PirateDrop icon" />
-</p>
-
 <h1 align="center">PirateDrop</h1>
 
 <p align="center">
@@ -15,16 +11,17 @@
   <a href="https://pypi.org/project/PySide6/"><img src="https://img.shields.io/badge/PySide6-41CD52?style=for-the-badge&logo=qt&logoColor=white" alt="PySide6" /></a>
   <a href="https://github.com/schollz/croc"><img src="https://img.shields.io/badge/croc_v11.5.4-bundled-0078D4?style=for-the-badge" alt="croc v11.5.4 bundled" /></a>
   <a href="https://www.python.org/downloads/windows/"><img src="https://img.shields.io/badge/Windows-ready-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows ready" /></a>
+  <a href="https://pyinstaller.org/"><img src="https://img.shields.io/badge/PyInstaller-packaged-8A2BE2?style=for-the-badge" alt="PyInstaller packaged" /></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/Athul-27/PirateDrop/releases"><img src="https://img.shields.io/badge/Download_PirateDrop.exe-000000?style=for-the-badge&logo=windows&logoColor=white" alt="Download PirateDrop.exe" /></a>
 </p>
 
----
+[![PirateDrop banner](assets/readme_banner.png)](assets/readme_banner.png)
 
 > **Drop. Share. Done.**<br />
-> PirateDrop turns the reliable [croc](https://github.com/schollz/croc) transfer engine into a clean, high-contrast desktop experience. No terminal commands, no fragile setup, and no account required.
+> No terminal commands, no fragile setup, and no account required. PirateDrop turns the reliable croc transfer engine into a clean, high-contrast desktop experience.
 
 ## Quick start
 
@@ -33,21 +30,35 @@
 3. **Send or receive** using file pickers, drag and drop, share codes, links, or tokens.
 
 > **Windows SmartScreen or antivirus warning?**<br />
-> This is a one-file PyInstaller build, so unsigned or newly built executables can trigger a warning. For this project's own release, choose **More info** then **Run anyway** if you trust the download.
+> This is a one-file PyInstaller build, so newly built executables can trigger a warning. If you trust the official release, choose **More info** then **Run anyway**.
 
-## The PirateDrop experience
+## See it in motion
+
+[![Animated PirateDrop send, share, and receive workflow](assets/transfer_workflow.gif)](assets/transfer_workflow.gif)
 
 <p align="center">
-  <img src="assets/UI.png" alt="PirateDrop interface" width="720" />
+  <b>Select files. Share the code. Receive.</b><br />
+  Live speed, percentage, and ETA stay visible throughout the transfer.
 </p>
+
+## Interface
+
+[![PirateDrop interface](assets/UI.png)](assets/UI.png)
 
 <p align="center">
   <b>Neo-brutalist by design.</b> Pure black and white, sharp edges, readable monospace codes, and a UI that scales comfortably on Windows.
 </p>
 
+## At a glance
+
+[![Two transfer modes](https://img.shields.io/badge/Transfer-Direct_or_Stored-111111?style=flat-square)](#features)
+[![Two hundred local history entries](https://img.shields.io/badge/History-200_local_transfers-111111?style=flat-square)](#features)
+[![Stored transfer expiration](https://img.shields.io/badge/Expiration-30m_to_2_weeks-111111?style=flat-square)](#features)
+[![Stored transfer downloads](https://img.shields.io/badge/Downloads-1_to_20-C7F23D?style=flat-square&labelColor=111111)](#features)
+
 ## Features
 
-| **Feature** | **Details** |
+| **Capability** | **What it does** |
 |:---|:---|
 | **Send files and folders** | Pick with a dialog or drag and drop. Queue multiple transfers and keep the workflow moving. |
 | **Direct or stored transfers** | Connect peer to peer directly, or store an encrypted copy for flexible sharing. |
@@ -75,27 +86,20 @@
 git clone https://github.com/Athul-27/PirateDrop.git
 cd PirateDrop
 pip install -r requirements.txt
-
-# Run in development
 python app.py
-
-# Build dist\PirateDrop.exe
 .\build.ps1
 ```
 
-`build.ps1` cleans previous outputs, generates the icon if needed, and runs PyInstaller with `app.spec`. The build bundles `croc.exe` and `assets/icon.ico`.
+Run `python app.py` for development or `.\build.ps1` to create `dist\PirateDrop.exe`. The build cleans previous outputs, generates the icon if needed, and uses `app.spec` to bundle croc and the application icon.
 
 ## Tests
 
 ```powershell
-# Unit tests with mocked croc processes and offscreen Qt
 python -m pytest
-
-# Real end-to-end transfer using the bundled croc engine
 python -m pytest --run-integration
 ```
 
-The integration test requires network access.
+The first command runs unit tests with mocked croc processes and offscreen Qt. The second runs a real end-to-end transfer and requires network access.
 
 ## Project map
 
@@ -104,29 +108,29 @@ The integration test requires network access.
 
 ```text
 PirateDrop/
-├── app.py              # Application entry point
-├── app.spec            # PyInstaller build configuration
-├── build.ps1           # Clean and build script
-├── croc.exe            # Bundled croc v11.5.4 executable
-├── assets/             # Icon and interface screenshot
-├── ui/                 # Qt screens, dialogs, and styles
-├── services/           # Transfer service, progress parsing, config, history
-├── scripts/            # Icon generator
-├── tests/              # Unit and integration tests
-└── docs/               # Implementation and croc integration notes
+├── app.py                  # Application entry point
+├── app.spec                # PyInstaller build configuration
+├── build.ps1               # Clean and build script
+├── croc.exe                # Bundled croc v11.5.4 executable
+├── assets/                 # Banner, animation, icon, and UI screenshot
+├── ui/                     # Qt screens, dialogs, and styles
+├── services/               # Transfers, progress, config, and history
+├── scripts/                # Icon generator
+├── tests/                  # Unit and integration tests
+└── docs/                   # Implementation and croc integration notes
 ```
 
 </details>
 
 ## Tech stack
 
-| Layer | Technology |
-|---|---|
-| Language | Python 3.12 |
-| Interface | PySide6 (Qt for Python) |
-| Transfer engine | croc CLI v11.5.4, bundled |
-| Packaging | PyInstaller one-file, windowed build |
-| Testing | pytest |
+| **Layer** | **Technology** |
+|:---|:---|
+| **Language** | Python 3.12 |
+| **Interface** | PySide6 (Qt for Python) |
+| **Transfer engine** | croc CLI v11.5.4, bundled |
+| **Packaging** | PyInstaller one-file, windowed build |
+| **Testing** | pytest |
 
 ## Good to know
 
@@ -137,9 +141,11 @@ PirateDrop/
 
 <p align="center">
   <br />
+  <img src="assets/icon.ico" width="48" alt="PirateDrop icon" />
+  <br />
   <b>PirateDrop</b><br />
   <i>Simple transfers. Sharp design.</i>
   <br />
   <br />
-  <a href="https://github.com/Athul-27/PirateDrop/releases">Get the latest release</a>
+  <a href="https://github.com/Athul-27/PirateDrop/releases"><b>Get the latest release</b></a>
 </p>
